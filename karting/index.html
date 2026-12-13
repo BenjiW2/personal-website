@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Christmas endurance race debrief — Benji Warburton</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <meta
+    name="description"
+    content="A lap-by-lap debrief of a two-hour Christmas karting endurance race."
+  />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f8f3e7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#2a2724" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;family=Inter:wght@400;500&amp;display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles/main.css?v=20261115a" />
+  <link rel="stylesheet" href="./karting.css?v=20261213a" />
+</head>
+<body>
+  <div class="livery" aria-hidden="true"></div>
+  <main class="page rd">
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+      </svg>
+    </button>
+
+    <nav>
+      <a class="backlink" href="../">&larr; Benji Warburton</a>
+    </nav>
+
+    <header class="project-head">
+      <h1>Christmas endurance race debrief</h1>
+      <p class="tagline">December 2026 — two hours, six teams</p>
+    </header>
+
+    <div class="prose">
+      <p>
+        We entered a two-hour Christmas karting endurance race as the Lance
+        Stroll World Champion Fan Club. We finished <b data-draw="v" data-source="summary" data-field="finish" data-row="0">—</b>, on <b data-draw="v" data-source="summary" data-field="laps" data-row="0">—</b> laps,
+        <b data-draw="v" data-fmt="1" data-source="summary" data-field="laps_behind" data-row="0">—</b> laps behind the winner.
+      </p>
+      <p>
+        Pace accounts for <b data-draw="v" data-fmt="1" data-source="summary" data-field="pace_laps" data-row="0">—</b> of those laps. So it was not the strategy. It
+        was us.
+      </p>
+    </div>
+
+  <section class="rd-kpis" id="headline" aria-label="Headline figures">
+    <div class="rd-card rd-kpi" id="kpi-finish" data-embeddable>
+      <div class="rd-kpi-label">Finish</div>
+      <div class="rd-kpi-value" data-draw="v" data-source="summary" data-field="finish" data-row="0">—</div>
+      <div class="rd-kpi-sub">Winner: Noel Track Limits</div>
+    </div>
+    <div class="rd-card rd-kpi" id="kpi-laps" data-embeddable>
+      <div class="rd-kpi-label">Laps completed</div>
+      <div class="rd-kpi-value" data-draw="v" data-source="summary" data-field="laps" data-row="0">—</div>
+      <div class="rd-kpi-sub">Winner <span data-draw="v" data-source="summary" data-field="winner_laps" data-row="0">—</span></div>
+    </div>
+    <div class="rd-card rd-kpi" id="kpi-pace" data-embeddable>
+      <div class="rd-kpi-label">Clean lap average</div>
+      <div class="rd-kpi-value"><span data-draw="v" data-fmt="2" data-source="summary" data-field="clean_lap_s" data-row="0">—</span> s</div>
+      <div class="rd-kpi-sub">Winner <span data-draw="v" data-fmt="2" data-source="summary" data-field="winner_clean_lap_s" data-row="0">—</span> s</div>
+    </div>
+    <div class="rd-card rd-kpi" id="kpi-special" data-embeddable>
+      <div class="rd-kpi-label">Special lap gain</div>
+      <div class="rd-kpi-value"><span data-draw="v" data-fmt="1" data-source="summary" data-field="special_gain_s" data-row="0">—</span> s</div>
+      <div class="rd-kpi-sub">on each rival</div>
+    </div>
+  </section>
+
+    <section class="section" id="classification">
+      <h2 class="label">Result</h2>
+    <div class="rd-card rd-scroll">
+      <table class="rd-table" data-source="results" data-row-key="kart">
+        <thead><tr>
+          <th data-field="pos">Pos</th>
+          <th data-field="kart">Kart</th>
+          <th data-field="team" class="rd-l">Team</th>
+          <th data-field="laps">Laps</th>
+          <th data-field="laps_behind">Laps behind</th>
+          <th data-field="clean_lap_s">Clean lap (s)</th>
+          <th data-field="stops">Stops</th>
+          <th data-field="stop_time_s">Lost in stops (s)</th>
+        </tr></thead>
+        <tbody data-draw="results-rows"></tbody>
+      </table>
+    </div>
+      <p class="rd-note">Clean lap is race time, less the time lost in stops, slow mode and incidents, divided by laps.</p>
+    </section>
+
+    <section class="section" id="gap-over-time">
+      <h2 class="label">The gap</h2>
+      <div class="prose">
+        <p>The gap to the winner grew steadily all race. No single disaster, just a consistent leak. The lines are seconds behind the winner at the same lap count. Steps are driver changes, and the shaded bands are slow-mode windows.</p>
+      </div>
+    <div class="rd-card" data-source="laps special">
+      <div class="rd-chart rd-chart-trace dash-skeleton" data-draw="trace"></div>
+    </div>
+    </section>
+
+    <section class="section" id="causes">
+      <h2 class="label">Where it went</h2>
+      <div class="prose">
+        <p>Laps lost to the winner, by cause.</p>
+      </div>
+    <div class="rd-card">
+      <div class="rd-bars dash-skeleton" data-draw="gapbars"></div>
+    </div>
+      <p class="rd-note">Our driver changes averaged <b data-draw="v" data-fmt="1" data-source="summary" data-field="race_stop_s" data-row="0">—</b> s in the race, against <b data-draw="v" data-fmt="1" data-source="summary" data-field="practice_stop_s" data-row="0">—</b> s in practice. The pit lane was the quick bit.</p>
+    </section>
+
+    <section class="section" id="stint-pace">
+      <h2 class="label">Every stint</h2>
+      <div class="prose">
+        <p>One dot per stint, in finishing order, placed by typical lap time. Ours are the red ones. Our quickest stint ranks <b data-draw="v" data-source="summary" data-field="quickest_stint_rank" data-row="0">—</b> of the <b data-draw="v" data-source="summary" data-field="stints_in_race" data-row="0">—</b> in the race. Tap a dot for its detail.</p>
+      </div>
+    <div class="rd-card" data-source="stints">
+      <div class="rd-chart rd-chart-dots dash-skeleton" data-draw="stintdots"></div>
+    </div>
+      <p class="rd-note">A stint's typical lap is the median of its laps outside stops, out laps and slow mode.</p>
+    </section>
+
+    <section class="section" id="lap-by-lap">
+      <h2 class="label">Lap by lap</h2>
+      <div class="prose">
+        <p>Every lap we did, with the driver named above. Dashed lines are each stint's typical lap. Triangles are laps off the scale: driver changes, slow mode and incidents.</p>
+      </div>
+    <div class="rd-card" data-source="laps stints">
+      <div class="rd-chart rd-chart-laps dash-skeleton" data-draw="lapchart"></div>
+    </div>
+      <p class="rd-note">Wilf's spin on lap <b data-draw="v" data-source="summary" data-field="spin_lap" data-row="0">—</b> cost <b data-draw="v" data-fmt="1" data-source="summary" data-field="spin_loss_s" data-row="0">—</b> s. His typical lap was <b data-draw="v" data-fmt="2" data-source="summary" data-field="before_spin_s" data-row="0">—</b> s before it and <b data-draw="v" data-fmt="2" data-source="summary" data-field="after_spin_s" data-row="0">—</b> s after. The timing shows no second loss of that size in the stint.</p>
+    </section>
+
+    <section class="section" id="driver-by-driver">
+      <h2 class="label">Driver by driver</h2>
+      <div class="prose">
+        <p>One card per stint. Find your name, then find your excuses.</p>
+      </div>
+  <div class="rd-driver" id="driver-benji">
+    <h3 class="rd-h3">Benji</h3>
+    <article class="rd-card rd-stint" id="stint-1" data-embeddable>
+      <h4>Benji, first stint</h4>
+      <p class="rd-meta">Laps <span data-draw="v" data-source="stints" data-field="first_lap" data-where="id=6-1">—</span> to <span data-draw="v" data-source="stints" data-field="last_lap" data-where="id=6-1">—</span>, race minutes <span data-draw="v" data-fmt="1" data-source="stints" data-field="start_min" data-where="id=6-1">—</span> to <span data-draw="v" data-fmt="1" data-source="stints" data-field="end_min" data-where="id=6-1">—</span></p>
+      <dl class="rd-stats" data-draw="stintfacts" data-stint="1"></dl>
+      <div data-source="laps stints">
+        <div class="rd-chart rd-chart-stint dash-skeleton" data-draw="stintchart" data-stint="1"></div>
+      </div>
+      <details class="rd-laps">
+        <summary>Every lap of this stint</summary>
+        <div class="rd-scroll">
+          <table class="rd-table" data-source="laps" data-row-key="kart,lap">
+            <thead><tr>
+              <th data-field="lap">Lap</th>
+              <th data-field="lap_s">Time (s)</th>
+              <th data-field="lost_s">Against typical (s)</th>
+              <th data-field="kind" class="rd-l">Note</th>
+            </tr></thead>
+            <tbody data-draw="stintlaps" data-stint="1"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+    <article class="rd-card rd-stint" id="stint-4" data-embeddable>
+      <h4>Benji, second stint</h4>
+      <p class="rd-meta">Laps <span data-draw="v" data-source="stints" data-field="first_lap" data-where="id=6-4">—</span> to <span data-draw="v" data-source="stints" data-field="last_lap" data-where="id=6-4">—</span>, race minutes <span data-draw="v" data-fmt="1" data-source="stints" data-field="start_min" data-where="id=6-4">—</span> to <span data-draw="v" data-fmt="1" data-source="stints" data-field="end_min" data-where="id=6-4">—</span></p>
+      <dl class="rd-stats" data-draw="stintfacts" data-stint="4"></dl>
+      <div data-source="laps stints">
+        <div class="rd-chart rd-chart-stint dash-skeleton" data-draw="stintchart" data-stint="4"></div>
+      </div>
+      <details class="rd-laps">
+        <summary>Every lap of this stint</summary>
+        <div class="rd-scroll">
+          <table class="rd-table" data-source="laps" data-row-key="kart,lap">
+            <thead><tr>
+              <th data-field="lap">Lap</th>
+              <th data-field="lap_s">Time (s)</th>
+              <th data-field="lost_s">Against typical (s)</th>
+              <th data-field="kind" class="rd-l">Note</th>
+            </tr></thead>
+            <tbody data-draw="stintlaps" data-stint="4"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+  </div>
+  <div class="rd-driver" id="driver-wilf">
+    <h3 class="rd-h3">Wilf</h3>
+    <article class="rd-card rd-stint" id="stint-2" data-embeddable>
+      <h4>Wilf, first stint</h4>
+      <p class="rd-meta">Laps <span data-draw="v" data-source="stints" data-field="first_lap" data-where="id=6-2">—</span> to <span data-draw="v" data-source="stints" data-field="last_lap" data-where="id=6-2">—</span>, race minutes <span data-draw="v" data-fmt="1" data-source="stints" data-field="start_min" data-where="id=6-2">—</span> to <span data-draw="v" data-fmt="1" data-source="stints" data-field="end_min" data-where="id=6-2">—</span></p>
+      <dl class="rd-stats" data-draw="stintfacts" data-stint="2"></dl>
+      <div data-source="laps stints">
+        <div class="rd-chart rd-chart-stint dash-skeleton" data-draw="stintchart" data-stint="2"></div>
+      </div>
+      <details class="rd-laps">
+        <summary>Every lap of this stint</summary>
+        <div class="rd-scroll">
+          <table class="rd-table" data-source="laps" data-row-key="kart,lap">
+            <thead><tr>
+              <th data-field="lap">Lap</th>
+              <th data-field="lap_s">Time (s)</th>
+              <th data-field="lost_s">Against typical (s)</th>
+              <th data-field="kind" class="rd-l">Note</th>
+            </tr></thead>
+            <tbody data-draw="stintlaps" data-stint="2"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+    <article class="rd-card rd-stint" id="stint-6" data-embeddable>
+      <h4>Wilf, second stint</h4>
+      <p class="rd-meta">Laps <span data-draw="v" data-source="stints" data-field="first_lap" data-where="id=6-6">—</span> to <span data-draw="v" data-source="stints" data-field="last_lap" data-where="id=6-6">—</span>, race minutes <span data-draw="v" data-fmt="1" data-source="stints" data-field="start_min" data-where="id=6-6">—</span> to <span data-draw="v" data-fmt="1" data-source="stints" data-field="end_min" data-where="id=6-6">—</span></p>
+      <dl class="rd-stats" data-draw="stintfacts" data-stint="6"></dl>
+      <div data-source="laps stints">
+        <div class="rd-chart rd-chart-stint dash-skeleton" data-draw="stintchart" data-stint="6"></div>
+      </div>
+      <details class="rd-laps">
+        <summary>Every lap of this stint</summary>
+        <div class="rd-scroll">
+          <table class="rd-table" data-source="laps" data-row-key="kart,lap">
+            <thead><tr>
+              <th data-field="lap">Lap</th>
+              <th data-field="lap_s">Time (s)</th>
+              <th data-field="lost_s">Against typical (s)</th>
+              <th data-field="kind" class="rd-l">Note</th>
+            </tr></thead>
+            <tbody data-draw="stintlaps" data-stint="6"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+  </div>
+  <div class="rd-driver" id="driver-will">
+    <h3 class="rd-h3">Will</h3>
+    <article class="rd-card rd-stint" id="stint-3" data-embeddable>
+      <h4>Will, his stint</h4>
+      <p class="rd-meta">Laps <span data-draw="v" data-source="stints" data-field="first_lap" data-where="id=6-3">—</span> to <span data-draw="v" data-source="stints" data-field="last_lap" data-where="id=6-3">—</span>, race minutes <span data-draw="v" data-fmt="1" data-source="stints" data-field="start_min" data-where="id=6-3">—</span> to <span data-draw="v" data-fmt="1" data-source="stints" data-field="end_min" data-where="id=6-3">—</span></p>
+      <dl class="rd-stats" data-draw="stintfacts" data-stint="3"></dl>
+      <div data-source="laps stints">
+        <div class="rd-chart rd-chart-stint dash-skeleton" data-draw="stintchart" data-stint="3"></div>
+      </div>
+      <details class="rd-laps">
+        <summary>Every lap of this stint</summary>
+        <div class="rd-scroll">
+          <table class="rd-table" data-source="laps" data-row-key="kart,lap">
+            <thead><tr>
+              <th data-field="lap">Lap</th>
+              <th data-field="lap_s">Time (s)</th>
+              <th data-field="lost_s">Against typical (s)</th>
+              <th data-field="kind" class="rd-l">Note</th>
+            </tr></thead>
+            <tbody data-draw="stintlaps" data-stint="3"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+  </div>
+  <div class="rd-driver" id="driver-max">
+    <h3 class="rd-h3">Max</h3>
+    <article class="rd-card rd-stint" id="stint-5" data-embeddable>
+      <h4>Max, his stint</h4>
+      <p class="rd-meta">Laps <span data-draw="v" data-source="stints" data-field="first_lap" data-where="id=6-5">—</span> to <span data-draw="v" data-source="stints" data-field="last_lap" data-where="id=6-5">—</span>, race minutes <span data-draw="v" data-fmt="1" data-source="stints" data-field="start_min" data-where="id=6-5">—</span> to <span data-draw="v" data-fmt="1" data-source="stints" data-field="end_min" data-where="id=6-5">—</span></p>
+      <dl class="rd-stats" data-draw="stintfacts" data-stint="5"></dl>
+      <div data-source="laps stints">
+        <div class="rd-chart rd-chart-stint dash-skeleton" data-draw="stintchart" data-stint="5"></div>
+      </div>
+      <details class="rd-laps">
+        <summary>Every lap of this stint</summary>
+        <div class="rd-scroll">
+          <table class="rd-table" data-source="laps" data-row-key="kart,lap">
+            <thead><tr>
+              <th data-field="lap">Lap</th>
+              <th data-field="lap_s">Time (s)</th>
+              <th data-field="lost_s">Against typical (s)</th>
+              <th data-field="kind" class="rd-l">Note</th>
+            </tr></thead>
+            <tbody data-draw="stintlaps" data-stint="5"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+  </div>
+      <p class="rd-note">Typical lap is the median of a stint's clean laps. Laps near typical is the share within 0.3 s of it, and spread is their standard deviation. Late minus early compares the last third of the stint with the first, so a negative figure means quicker. Left on the table is the time between each clean lap and the stint's best five-lap run. Off Max is against Max's typical lap, the team's quickest. Pace rank is out of every stint in the race.</p>
+    </section>
+
+    <section class="section" id="stint-stats">
+      <h2 class="label">Stint by stint</h2>
+    <div class="rd-card rd-scroll">
+      <table class="rd-table" data-source="stints" data-row-key="id">
+        <thead><tr>
+          <th data-field="driver" class="rd-l">Driver</th>
+          <th data-field="stint">Stint</th>
+          <th data-field="typical_lap_s">Typical lap (s)</th>
+          <th data-field="best5_s">Best five-lap run (s)</th>
+          <th data-field="best_lap_s">Best lap (s)</th>
+          <th data-field="near_typical_pct">Laps near typical (%)</th>
+          <th data-field="late_minus_early_s">Late minus early (s)</th>
+          <th data-field="incident_s">Lost to incidents (s)</th>
+          <th data-field="laps">Laps</th>
+          <th data-field="pace_rank">Pace rank</th>
+        </tr></thead>
+        <tbody data-draw="stint-rows"></tbody>
+      </table>
+    </div>
+      <p class="rd-note">Laps near typical is the share of clean laps within 0.3 s of the stint's typical lap. Late minus early compares the last third of a stint with the first third, so a negative figure means the driver got quicker. Pace rank is out of every stint in the race.</p>
+    </section>
+
+    <section class="section" id="drivers">
+      <h2 class="label">The four of us</h2>
+      <div class="prose">
+        <p>Had all four of us matched Max's typical lap, we would have gained <b data-draw="v" data-source="summary" data-field="all_at_quickest_s" data-row="0">—</b> s. Fifth place was <b data-draw="v" data-source="summary" data-field="fifth_gap_s" data-row="0">—</b> s ahead.</p>
+      </div>
+    <div class="rd-card rd-scroll">
+      <table class="rd-table" data-source="drivers" data-row-key="driver">
+        <thead><tr>
+          <th data-field="driver" class="rd-l">Driver</th>
+          <th data-field="race_typical_s">Typical lap (s)</th>
+          <th data-field="off_quickest_s">Off Max per lap (s)</th>
+          <th data-field="pace_cost_s">Cost over their laps (s)</th>
+          <th data-field="incident_s">Lost to incidents (s)</th>
+          <th data-field="race_best_s">Best lap (s)</th>
+          <th data-field="practice_best_s">Practice best (s)</th>
+          <th data-field="laps">Laps</th>
+          <th data-field="minutes">Minutes</th>
+          <th data-field="stints">Stints</th>
+        </tr></thead>
+        <tbody data-draw="driver-rows"></tbody>
+      </table>
+    </div>
+    </section>
+
+    <section class="section" id="slow-mode">
+      <h2 class="label">Slow mode</h2>
+      <div class="prose">
+        <p>Each team could put every other kart into the slowest engine mode for one lap. It ran at about <b data-draw="v" data-source="summary" data-field="slow_mode_pct" data-row="0">—</b>% of race pace. Our <b data-draw="v" data-source="summary" data-field="special_window_s" data-row="0">—</b>-second window cost each rival <b data-draw="v" data-fmt="1" data-source="summary" data-field="special_gain_s" data-row="0">—</b> s.</p>
+      </div>
+    <div class="rd-card rd-scroll">
+      <table class="rd-table" data-source="special" data-row-key="order">
+        <thead><tr>
+          <th data-field="order">No.</th>
+          <th data-field="team" class="rd-l">Triggered by</th>
+          <th data-field="taken_on" class="rd-l">Taken on</th>
+          <th data-field="loss_per_rival_s">Loss per kart (s)</th>
+          <th data-field="window_s">Window (s)</th>
+          <th data-field="start_min">Minute</th>
+          <th data-field="rivals_slowed">Karts slowed</th>
+        </tr></thead>
+        <tbody data-draw="special-rows"></tbody>
+      </table>
+    </div>
+      <p class="rd-note">The timing shows when the field slowed and whose lap each window matches. It does not record who called it, so the attributions are inferred.</p>
+    </section>
+
+    <section class="section" id="what-if">
+      <h2 class="label">What if</h2>
+      <div class="prose">
+        <p>The two calls that cost us time add up to <b data-draw="v" data-source="summary" data-field="strategy_swing_s" data-row="0">—</b> s. Fifth place was <b data-draw="v" data-source="summary" data-field="fifth_gap_s" data-row="0">—</b> s ahead.</p>
+      </div>
+    <div class="rd-card rd-scroll">
+      <table class="rd-table" data-source="whatif" data-row-key="n">
+        <thead><tr>
+          <th data-field="scenario" class="rd-l">Scenario</th>
+          <th data-field="seconds">Seconds</th>
+          <th data-field="laps">Laps</th>
+          <th data-field="effect" class="rd-l">Effect</th>
+        </tr></thead>
+        <tbody data-draw="whatif-rows"></tbody>
+      </table>
+    </div>
+    </section>
+
+    <details class="rd-notes" id="method">
+      <summary>How these numbers were worked out</summary>
+      <p>Lap times come from the organisers' race and practice exports. Driver-change laps, the slow-mode windows and who drove each stint were identified by hand, by reading the laps.</p>
+      <p>Time lost on a lap is its time minus the typical clean lap of that stint. It counts as a stop on a driver-change lap or the lap after it, as slow mode inside a slow-mode window, and as an incident anywhere else.</p>
+      <p>The split of the gap to the winner swaps in the winner's figures one cause at a time, starting with pace.</p>
+    </details>
+
+    <footer class="footer">
+      <p>Benji Warburton</p>
+      <a href="mailto:benjiw@stanford.edu">benjiw@stanford.edu</a>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelector(".theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme
+        ? root.dataset.theme === "dark"
+        : matchMedia("(prefers-color-scheme: dark)").matches;
+      var next = dark ? "light" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      var stripe = document.querySelector(".livery");
+      if (stripe) {
+        stripe.style.animation = "none";
+        void stripe.offsetHeight;
+        stripe.style.animation = "";
+      }
+    });
+  </script>
+  <script src="./karting-data.js?v=20261213a"></script>
+  <script src="./karting.js?v=20261213a"></script>
+</body>
+</html>
