@@ -27,7 +27,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../styles/main.css?v=20261115a" />
-  <link rel="stylesheet" href="./karting.css?v=20261213a" />
+  <link rel="stylesheet" href="./karting.css?v=20261213b" />
 </head>
 <body>
   <div class="livery" aria-hidden="true"></div>
@@ -144,6 +144,65 @@
       <div class="rd-chart rd-chart-laps dash-skeleton" data-draw="lapchart"></div>
     </div>
       <p class="rd-note">Wilf's spin on lap <b data-draw="v" data-source="summary" data-field="spin_lap" data-row="0">—</b> cost <b data-draw="v" data-fmt="1" data-source="summary" data-field="spin_loss_s" data-row="0">—</b> s. His typical lap was <b data-draw="v" data-fmt="2" data-source="summary" data-field="before_spin_s" data-row="0">—</b> s before it and <b data-draw="v" data-fmt="2" data-source="summary" data-field="after_spin_s" data-row="0">—</b> s after. The timing shows no second loss of that size in the stint.</p>
+    </section>
+
+    <section class="section" id="run-to-run">
+      <h2 class="label">Getting quicker</h2>
+      <div class="prose">
+        <p>Typical lap for each of us, run by run: practice, then each race stint. Lower is quicker. <b data-draw="v" data-source="summary" data-field="gain_driver" data-row="0">—</b> found the most, <b data-draw="v" data-fmt="2" data-source="summary" data-field="gain_s" data-row="0">—</b> s between practice and his last run. Slower in the race than in practice: <b data-draw="v" data-source="summary" data-field="slower_drivers" data-row="0">—</b>.</p>
+      </div>
+    <div class="rd-card" data-source="runs">
+      <ul class="rd-legend" aria-label="Line colour">
+        <li><span class="rd-key" data-kart="6"></span>Clear or probable change</li>
+        <li><span class="rd-key"></span>No clear change</li>
+      </ul>
+      <div class="rd-chart rd-chart-runs dash-skeleton" data-draw="runchart"></div>
+    </div>
+    <div class="rd-card rd-scroll">
+      <table class="rd-table" data-source="runs" data-row-key="id">
+        <thead><tr>
+          <th data-field="driver" class="rd-l">Driver</th>
+          <th data-field="step" class="rd-l">Run to run</th>
+          <th data-field="change_s">Change (s)</th>
+          <th data-field="verdict" class="rd-l">Verdict</th>
+          <th data-field="chance_pct">By chance (%)</th>
+          <th data-field="before_s">Before (s)</th>
+          <th data-field="typical_s">After (s)</th>
+        </tr></thead>
+        <tbody data-draw="run-rows"></tbody>
+      </table>
+    </div>
+      <p class="rd-note">Typical lap is the median of a run's clean laps. By chance is how often a gap at least this big appears when the two runs' laps are shuffled 20,000 times: under 1% is called quicker or slower, under 5% probably, and anything else no clear change. About one comparison in twenty passes the 5% bar by luck. For scale, the two leading karts' typical lap was <b data-draw="v" data-fmt="2" data-source="summary" data-field="leaders_practice_s" data-row="0">—</b> s in practice, <b data-draw="v" data-fmt="2" data-source="summary" data-field="leaders_hour1_s" data-row="0">—</b> s in the first hour of the race and <b data-draw="v" data-fmt="2" data-source="summary" data-field="leaders_hour2_s" data-row="0">—</b> s in the second: they found time after practice too, and their pace did not move during the race, so a gain between race stints is more likely the driver than the track.</p>
+    </section>
+
+    <section class="section" id="within-stint">
+      <h2 class="label">Within a stint</h2>
+      <div class="prose">
+        <p>The first, middle and last third of each stint, in race order. A line that falls means the driver got quicker as the stint went on. A line that climbs means the opposite.</p>
+      </div>
+    <div class="rd-card" data-source="stints">
+      <ul class="rd-legend" aria-label="Line colour">
+        <li><span class="rd-key" data-kart="6"></span>Clear or probable change</li>
+        <li><span class="rd-key"></span>No clear change</li>
+      </ul>
+      <div class="rd-chart rd-chart-thirds dash-skeleton" data-draw="thirdschart"></div>
+    </div>
+    <div class="rd-card rd-scroll">
+      <table class="rd-table" data-source="stints" data-row-key="id">
+        <thead><tr>
+          <th data-field="driver" class="rd-l">Driver</th>
+          <th data-field="stint">Stint</th>
+          <th data-field="late_minus_early_s">Late minus early (s)</th>
+          <th data-field="trend_verdict" class="rd-l">Verdict</th>
+          <th data-field="trend_chance_pct">By chance (%)</th>
+          <th data-field="third1_s">First third (s)</th>
+          <th data-field="third2_s">Middle third (s)</th>
+          <th data-field="third3_s">Last third (s)</th>
+        </tr></thead>
+        <tbody data-draw="third-rows"></tbody>
+      </table>
+    </div>
+      <p class="rd-note">Thirds are taken over a stint's clean laps, leaving out incident laps. Late minus early is the last third less the first. By chance comes from shuffling the order of the stint's laps, read the same way as above. With as few as four laps in a third, a small change will not register.</p>
     </section>
 
     <section class="section" id="driver-by-driver">
@@ -390,6 +449,7 @@
       <p>Lap times come from the organisers' race and practice exports. Driver-change laps, the slow-mode windows, the yellow flag and who drove each stint were identified by hand, by reading the laps.</p>
       <p>Time lost on a lap is its time minus the typical clean lap of that stint. It counts as a stop on a driver-change lap or the lap after it, as slow mode or the yellow flag inside one of those windows, and as an incident anywhere else.</p>
       <p>The split of the gap to the winner swaps in the winner's figures one cause at a time, starting with pace.</p>
+      <p>Whether a change in pace is real is judged by shuffling. The laps of two runs, or the order of one stint's laps, are shuffled 20,000 times from a fixed seed, and the share of shuffles with a gap at least as big as the real one is the chance figure. Shuffling treats laps as independent, which they are not quite, so a probable change is a lean, not a finding.</p>
     </details>
 
     <footer class="footer">
@@ -417,7 +477,7 @@
       }
     });
   </script>
-  <script src="./karting-data.js?v=20261213b"></script>
-  <script src="./karting.js?v=20261213a"></script>
+  <script src="./karting-data.js?v=20261213c"></script>
+  <script src="./karting.js?v=20261213b"></script>
 </body>
 </html>

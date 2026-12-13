@@ -118,6 +118,8 @@
   table('stintlaps', 'laps', ['kart', 'lap'], [['lap'], ['lap_s', 3], ['lost_s', 2], ['kind', null, 'rd-l']], (r, body) => String(r.kart) === US && String(r.stint) === body.dataset.stint);
   table('special-rows', 'special', 'order', [['order'], ['team', null, 'rd-l rd-wrap'], ['taken_on', null, 'rd-l rd-wrap'], ['loss_per_rival_s', 1], ['window_s'], ['start_min', 1], ['rivals_slowed']]);
   table('whatif-rows', 'whatif', 'n', [['scenario', null, 'rd-l rd-wrap'], ['seconds'], ['laps', 1], ['effect', null, 'rd-l rd-wrap']]);
+  table('run-rows', 'runs', 'id', [['driver', null, 'rd-l'], ['step', null, 'rd-l rd-wrap'], ['change_s', 2], ['verdict', null, 'rd-l rd-wrap'], ['chance_pct', 1], ['before_s', 2], ['typical_s', 2]], (r) => r.change_s != null);
+  table('third-rows', 'stints', 'id', [['driver', null, 'rd-l'], ['stint'], ['late_minus_early_s', 2], ['trend_verdict', null, 'rd-l rd-wrap'], ['trend_chance_pct', 1], ['third1_s', 2], ['third2_s', 2], ['third3_s', 2]], (r) => String(r.kart) === US);
 
   // The figures on a stint card: one labelled value per row of the facts dataset.
   dash.draw('stintfacts', (box) => {
@@ -370,6 +372,98 @@
   }
   dash.draw('lapchart', lapChart);
   dash.draw('stintchart', lapChart);
+
+  // Improvement over time. A change is drawn in colour when shuffled laps match it under 5% of the time.
+  const tone = (pct) => (pct != null && +pct < 5 ? colour(US) : 'var(--rd-chart-muted)');
+  const signed = (v, k) => (v > 0 ? '+' : '') + fmt(v, k);
+
+  // Each driver's typical lap, run by run: practice, then each race stint.
+  dash.draw('runchart', (box) => {
+    const R = dash.data('runs');
+    if (R.status === 'loading') return;
+    box.classList.remove('dash-skeleton');
+    if (R.status !== 'ok') { fail(box, R); return; }
+    const rows = R.data.map((d) => Object.assign({}, d, { order: +d.order, v: +d.typical_s })).sort((a, b) => a.order - b.order);
+    if (!rows.length) { box.textContent = '—'; return; }
+    const drivers = Array.from(new Set(rows.map((d) => String(d.driver)))).map((name) => rows.filter((d) => String(d.driver) === name));
+    const W = Math.max(280, box.clientWidth), H = 290, m = { t: 34, r: 86, b: 12, l: 34 };
+    const lo = Math.floor(Math.min(...rows.map((d) => d.v)) * 2) / 2, hi = Math.ceil(Math.max(...rows.map((d) => d.v)) * 2) / 2;
+    const x = (i) => m.l + 26 + (i / 2) * (W - m.l - m.r - 40), y = scale(lo, hi, H - m.b, m.t);
+    const svg = frame(W, H, 'Slope chart of the typical lap of each driver in practice and in each race stint. Lower is quicker.');
+    ticksFor(lo, hi, 5).forEach((d) => {
+      add(svg, 'line', { class: 'rd-grid', x1: m.l, x2: W - m.r, y1: y(d), y2: y(d) });
+      add(svg, 'text', { class: 'rd-tick', 'text-anchor': 'end', x: m.l - 6, y: y(d) + 4 }, fmt(d, 1));
+    });
+    (W < 340 ? ['Practice', '1st stint', '2nd stint'] : ['Practice', 'First stint', 'Second stint']).forEach((t, i) => add(svg, 'text', { class: 'rd-tick', 'text-anchor': 'middle', x: x(i), y: 12 }, t));
+    const steps = drivers.flatMap((runs) => runs.slice(1).map((d, i) => ({ from: runs[i], to: d })));
+    steps.sort((a, b) => (tone(a.to.chance_pct) === colour(US)) - (tone(b.to.chance_pct) === colour(US)));   // clear changes on top
+    steps.forEach((s) => {
+      add(svg, 'line', { class: 'rd-line', x1: x(s.from.order), y1: y(s.from.v), x2: x(s.to.order), y2: y(s.to.v) }).style.stroke = tone(s.to.chance_pct);
+    });
+    rows.forEach((d) => { add(svg, 'circle', { class: 'rd-ring', r: 4.5, cx: x(d.order), cy: y(d.v) }).style.fill = colour(US); });
+    let above = null;                                                                      // end labels in one column keep apart
+    drivers.map((runs) => runs[runs.length - 1]).sort((a, b) => a.order - b.order || b.v - a.v).forEach((d) => {
+      let ty = y(d.v) + 4;
+      if (above && above.order === d.order && ty - above.ty < 14) ty = above.ty + 14;
+      add(svg, 'text', { class: 'rd-end', x: x(d.order) + 10, y: ty }, d.driver + ' ' + fmt(d.v, 2));
+      above = { order: d.order, ty };
+    });
+    box.replaceChildren(svg);
+    const tip = tooltip(box);
+    const k = () => box.clientWidth / W;
+    rows.forEach((d) => {
+      const what = d.driver + ', ' + String(d.run).toLowerCase();
+      const hit = add(svg, 'circle', { class: 'rd-hit', r: 11, cx: x(d.order), cy: y(d.v), tabindex: 0, 'aria-label': what + ': typical lap ' + fmt(d.v, 2) + ' seconds' });
+      const show = () => {
+        const out = [[null, fmt(d.v, 2) + ' s', 'typical lap'], [null, fmt(+d.best_s, 2) + ' s', 'best lap'], [null, fmt(+d.laps), 'laps counted']];
+        if (d.change_s != null) out.push([null, signed(+d.change_s, 2) + ' s', String(d.verdict).toLowerCase()]);
+        tip.show(x(d.order) * k(), (y(d.v) - 8) * k(), what, out);
+      };
+      ['pointerenter', 'pointerdown', 'focus'].forEach((e) => hit.addEventListener(e, show));
+      ['pointerleave', 'blur'].forEach((e) => hit.addEventListener(e, () => tip.hide()));
+    });
+  });
+
+  // First, middle and last third of each of our stints, in race order.
+  dash.draw('thirdschart', (box) => {
+    const S = dash.data('stints');
+    if (S.status === 'loading') return;
+    box.classList.remove('dash-skeleton');
+    if (S.status !== 'ok') { fail(box, S); return; }
+    const mine = S.data.filter((d) => String(d.kart) === US && d.third1_s != null).sort((a, b) => a.stint - b.stint);
+    if (!mine.length) { box.textContent = '—'; return; }
+    const pts = mine.map((d) => [+d.third1_s, +d.third2_s, +d.third3_s]), all = [].concat(...pts);
+    const W = Math.max(280, box.clientWidth), H = 250, m = { t: 30, r: 10, b: 32, l: 34 };
+    const lo = Math.floor(Math.min(...all) * 2) / 2, hi = Math.ceil(Math.max(...all) * 2) / 2;
+    const band = (W - m.l - m.r) / mine.length, y = scale(lo, hi, H - m.b, m.t);
+    const px = (i, j) => m.l + band * (i + 0.2 + 0.3 * j);
+    const svg = frame(W, H, 'Line chart of the typical lap in the first, middle and last third of each stint by Lance Stroll WCFC, in race order. Lower is quicker.');
+    ticksFor(lo, hi, 4).forEach((d) => {
+      add(svg, 'line', { class: 'rd-grid', x1: m.l, x2: W - m.r, y1: y(d), y2: y(d) });
+      add(svg, 'text', { class: 'rd-tick', 'text-anchor': 'end', x: m.l - 6, y: y(d) + 4 }, fmt(d, 1));
+    });
+    mine.forEach((d, i) => {
+      if (i) add(svg, 'line', { class: 'rd-axis', x1: m.l + band * i, x2: m.l + band * i, y1: 18, y2: H - m.b });
+      add(svg, 'text', { class: 'rd-end', 'text-anchor': 'middle', x: m.l + band * (i + 0.5), y: 12 }, d.driver);
+    });
+    add(svg, 'text', { class: 'rd-tick', 'text-anchor': 'middle', x: (m.l + W - m.r) / 2, y: H - 8 }, 'First, middle and last third of each stint');
+    mine.forEach((d, i) => {
+      add(svg, 'path', { class: 'rd-line', d: 'M' + pts[i].map((v, j) => px(i, j).toFixed(1) + ',' + y(v).toFixed(1)).join('L') }).style.stroke = tone(d.trend_chance_pct);
+      pts[i].forEach((v, j) => { add(svg, 'circle', { class: 'rd-ring', r: 4, cx: px(i, j), cy: y(v) }).style.fill = colour(US); });
+    });
+    box.replaceChildren(svg);
+    const tip = tooltip(box);
+    const nth = (d) => { const same = mine.filter((o) => o.driver === d.driver); return same.length < 2 ? 'race stint' : same.indexOf(d) ? 'second stint' : 'first stint'; };
+    hover(svg, (ev) => {
+      const i = Math.max(0, Math.min(mine.length - 1, Math.floor((pointerX(ev, svg, W) - m.l) / band))), d = mine[i], k = box.clientWidth / W;
+      tip.show(px(i, 1) * k, (y(Math.max(...pts[i])) - 8) * k, d.driver + ', ' + nth(d), [
+        [null, fmt(pts[i][0], 2) + ' s', 'first third'],
+        [null, fmt(pts[i][1], 2) + ' s', 'middle third'],
+        [null, fmt(pts[i][2], 2) + ' s', 'last third'],
+        [null, signed(+d.late_minus_early_s, 2) + ' s', String(d.trend_verdict).toLowerCase()],
+      ]);
+    }, () => tip.hide());
+  });
 
   started = true;
   all();

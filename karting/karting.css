@@ -35,6 +35,8 @@
 .rd-chart-trace, .rd-chart-dots { min-height: 300px; }
 .rd-chart-laps { min-height: 280px; }
 .rd-chart-stint { min-height: 230px; margin-top: var(--rd-g3); }
+.rd-chart-runs { min-height: 290px; }
+.rd-chart-thirds { min-height: 250px; }
 .rd-chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .rd-chart .rd-tick { fill: var(--rd-text2); font-size: var(--rd-cap); font-family: var(--rd-sans); font-variant-numeric: tabular-nums; }
 .rd-chart .rd-end { fill: var(--rd-fg); font-size: var(--rd-cap); font-family: var(--rd-sans); font-weight: var(--rd-medium); }
