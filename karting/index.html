@@ -100,13 +100,13 @@
         <tbody data-draw="results-rows"></tbody>
       </table>
     </div>
-      <p class="rd-note">Clean lap is race time, less the time lost in stops, slow mode and incidents, divided by laps.</p>
+      <p class="rd-note">Clean lap is race time, less the time lost in stops, slow mode, the yellow flag and incidents, divided by laps.</p>
     </section>
 
     <section class="section" id="gap-over-time">
       <h2 class="label">The gap</h2>
       <div class="prose">
-        <p>The gap to the winner grew steadily all race. No single disaster, just a consistent leak. The lines are seconds behind the winner at the same lap count. Steps are driver changes, and the shaded bands are slow-mode windows.</p>
+        <p>The gap to the winner grew steadily all race. No single disaster, just a consistent leak. The lines are seconds behind the winner at the same lap count. Steps are driver changes, and the shaded bands are the six slow-mode windows and the yellow flag.</p>
       </div>
     <div class="rd-card" data-source="laps special">
       <div class="rd-chart rd-chart-trace dash-skeleton" data-draw="trace"></div>
@@ -132,13 +132,13 @@
     <div class="rd-card" data-source="stints">
       <div class="rd-chart rd-chart-dots dash-skeleton" data-draw="stintdots"></div>
     </div>
-      <p class="rd-note">A stint's typical lap is the median of its laps outside stops, out laps and slow mode.</p>
+      <p class="rd-note">A stint's typical lap is the median of its laps outside stops, out laps, slow mode and the yellow flag.</p>
     </section>
 
     <section class="section" id="lap-by-lap">
       <h2 class="label">Lap by lap</h2>
       <div class="prose">
-        <p>Every lap we did, with the driver named above. Dashed lines are each stint's typical lap. Triangles are laps off the scale: driver changes, slow mode and incidents.</p>
+        <p>Every lap we did, with the driver named above. Dashed lines are each stint's typical lap. Triangles are laps off the scale: driver changes, slow mode, the yellow flag and incidents.</p>
       </div>
     <div class="rd-card" data-source="laps stints">
       <div class="rd-chart rd-chart-laps dash-skeleton" data-draw="lapchart"></div>
@@ -342,6 +342,7 @@
         <tbody data-draw="driver-rows"></tbody>
       </table>
     </div>
+      <p class="rd-note">Off Max per lap is each stint's gap to Max's typical lap, averaged over the driver's laps. For a driver with two stints it is not exactly the typical lap in this table minus Max's.</p>
     </section>
 
     <section class="section" id="slow-mode">
@@ -363,7 +364,7 @@
         <tbody data-draw="special-rows"></tbody>
       </table>
     </div>
-      <p class="rd-note">The timing shows when the field slowed and whose lap each window matches. It does not record who called it, so the attributions are inferred.</p>
+      <p class="rd-note">The timing shows when the field slowed and whose lap each window matches. It does not record who called a special lap, so those six attributions are inferred. The seventh window matches no kart's lap and slowed every kart on track: a yellow flag, confirmed by the team.</p>
     </section>
 
     <section class="section" id="what-if">
@@ -386,8 +387,8 @@
 
     <details class="rd-notes" id="method">
       <summary>How these numbers were worked out</summary>
-      <p>Lap times come from the organisers' race and practice exports. Driver-change laps, the slow-mode windows and who drove each stint were identified by hand, by reading the laps.</p>
-      <p>Time lost on a lap is its time minus the typical clean lap of that stint. It counts as a stop on a driver-change lap or the lap after it, as slow mode inside a slow-mode window, and as an incident anywhere else.</p>
+      <p>Lap times come from the organisers' race and practice exports. Driver-change laps, the slow-mode windows, the yellow flag and who drove each stint were identified by hand, by reading the laps.</p>
+      <p>Time lost on a lap is its time minus the typical clean lap of that stint. It counts as a stop on a driver-change lap or the lap after it, as slow mode or the yellow flag inside one of those windows, and as an incident anywhere else.</p>
       <p>The split of the gap to the winner swaps in the winner's figures one cause at a time, starting with pace.</p>
     </details>
 
@@ -416,7 +417,7 @@
       }
     });
   </script>
-  <script src="./karting-data.js?v=20261213a"></script>
+  <script src="./karting-data.js?v=20261213b"></script>
   <script src="./karting.js?v=20261213a"></script>
 </body>
 </html>
